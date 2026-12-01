@@ -1,0 +1,195 @@
+@import url("https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;700&display=swap");
+@import "tailwindcss";
+
+@theme {
+  /* Fuentes */
+  --font-sans: "Space Grotesk", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
+
+  /* Base y texto */
+  --color-ink: #070b12;
+  --color-accent: #7ee0a8;
+  --color-muted: #9aa7b8;
+  --color-soft: #b4bfcd;
+  --color-line: #3a4656;
+
+  /* Cards de stack y proyectos */
+  --color-card-top: #0a3440;
+  --color-card-bottom: #05181f;
+  --color-card-text: #b8d4da;
+  --color-chip: #e6f6f4;
+
+  /* Ventanas (terminal y video) */
+  --color-screen: #070b14;
+  --color-screen-bar: #0c1424;
+  --color-screen-body: #02050a;
+
+  /* Animación de carga con las iniciales RLP */
+  --animate-rlp-in: rlp-in 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+  --animate-rlp-out: rlp-out 3.2s ease forwards;
+  --animate-rlp-bar: rlp-bar 2.4s ease-in-out forwards;
+
+  /* Olas del fondo: cada capa con su propio ritmo */
+  --animate-wave-1: wave-l 43s linear infinite;
+  --animate-wave-2: wave-r 37s linear infinite;
+  --animate-wave-3: wave-l 53s linear infinite;
+  --animate-wave-4: wave-r 61s linear infinite;
+  --animate-bob-1: bob-a 19s ease-in-out infinite;
+  --animate-bob-2: bob-b 23s ease-in-out infinite;
+  --animate-bob-3: bob-b 29s ease-in-out infinite;
+  --animate-bob-4: bob-a 17s ease-in-out infinite;
+
+  @keyframes rlp-in {
+    from {
+      opacity: 0;
+      transform: translateY(28px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  @keyframes rlp-out {
+    0%,
+    80% {
+      opacity: 1;
+      visibility: visible;
+    }
+    100% {
+      opacity: 0;
+      visibility: hidden;
+    }
+  }
+  @keyframes rlp-bar {
+    from {
+      transform: scaleX(0);
+    }
+    to {
+      transform: scaleX(1);
+    }
+  }
+  @keyframes wave-l {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-50%);
+    }
+  }
+  @keyframes wave-r {
+    from {
+      transform: translateX(-50%);
+    }
+    to {
+      transform: translateX(0);
+    }
+  }
+  @keyframes bob-a {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(38px);
+    }
+  }
+  @keyframes bob-b {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    30% {
+      transform: translateY(-28px);
+    }
+    65% {
+      transform: translateY(22px);
+    }
+  }
+}
+
+/* Colores del degradado de las olas (static: se usan con var() desde el svg) */
+@theme static {
+  --color-wave-blue: #1d4ed8;
+  --color-wave-violet: #7c3aed;
+  --color-wave-cyan: #0891b2;
+  --color-wave-teal: #0e7490;
+  --color-wave-emerald: #059669;
+  --color-wave-royal: #2563eb;
+  --color-wave-indigo: #5b21b6;
+  --color-wave-plum: #9d174d;
+  --color-wave-navy: #1e3a8a;
+  --color-wave-forest: #047857;
+  --color-wave-sky: #0369a1;
+  --color-wave-purple: #6d28d9;
+}
+
+/* Base de la página */
+@layer base {
+  html {
+    @apply scroll-smooth;
+  }
+  body {
+    @apply m-0 bg-ink font-sans text-slate-100 antialiased;
+  }
+  section,
+  footer {
+    @apply scroll-mt-20;
+  }
+}
+
+/* Utilidades reutilizables del portafolio */
+
+/* Capa fija del fondo (detrás de todo el contenido) */
+@utility bg-layer {
+  @apply pointer-events-none fixed inset-0 z-0 overflow-hidden bg-ink;
+}
+
+/* Banda de ola: se desvanece hacia abajo y contiene un svg de ancho doble */
+@utility wave-layer {
+  @apply absolute left-0 w-full overflow-hidden;
+  -webkit-mask-image: linear-gradient(to bottom, #000 0, #000 30%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 0, #000 30%, transparent 100%);
+
+  & > svg {
+    @apply block h-full w-[200%];
+  }
+}
+
+/* Etiqueta de sección: "01 / stack" */
+@utility eyebrow {
+  @apply font-mono text-sm text-accent;
+}
+
+/* Card oscura de stack y proyectos */
+@utility card-surface {
+  @apply flex flex-col gap-4 rounded-xl border border-accent/35 bg-linear-to-br from-card-top to-card-bottom p-7 text-slate-100 shadow-2xl shadow-black/40;
+}
+
+/* Chip de tecnología */
+@utility chip {
+  @apply rounded-md border border-white/25 bg-white/10 px-2.5 py-1.5 font-mono text-xs text-chip;
+}
+
+/* Ventanas tipo terminal / video */
+@utility window-frame {
+  @apply overflow-hidden rounded-2xl border border-teal-300/45 bg-screen shadow-2xl shadow-black/45;
+}
+@utility window-bar {
+  @apply flex items-center gap-2 border-b border-teal-300/20 bg-screen-bar px-4 py-3 font-mono text-xs text-muted;
+}
+@utility window-dot {
+  @apply size-2.5 rounded-full bg-line;
+}
+
+/* Header fijo translúcido */
+@utility header-sticky {
+  @apply sticky top-0 z-50 flex flex-wrap items-center justify-between gap-4 border-b border-white/10 bg-ink/80 py-4 backdrop-blur-md;
+}
+
+/* Botones de contacto */
+@utility btn-primary {
+  @apply inline-flex items-center gap-2.5 rounded-lg bg-accent px-6 py-3.5 text-base font-bold text-ink;
+}
+@utility btn-outline {
+  @apply inline-flex items-center gap-2.5 rounded-lg border border-line px-6 py-3.5 text-base text-slate-100 hover:border-accent;
+}
