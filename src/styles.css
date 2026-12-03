@@ -121,6 +121,17 @@
   --color-wave-forest: #047857;
   --color-wave-sky: #0369a1;
   --color-wave-purple: #6d28d9;
+
+  /* Temas de las olas por tecnología */
+  --color-py-purple: #7c3aed;
+  --color-py-teal: #0d9488;
+  --color-py-green: #22c55e;
+  --color-node-white: #f5f5f5;
+  --color-node-gray: #7a7a7a;
+  --color-node-black: #1a1a1a;
+  --color-lv-purple: #9333ea;
+  --color-lv-indigo: #6366f1;
+  --color-lv-blue: #1e40af;
 }
 
 /* Base de la página */
