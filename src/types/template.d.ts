@@ -3,6 +3,7 @@ export type ProjectTheme = "python" | "node" | "laravel";
 export type TemplateProject = {
     header: string;
     title: string;
+    github?:string;
     demoUrl: string;
     theme?: ProjectTheme;
     summary: {

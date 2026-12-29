@@ -23,7 +23,9 @@ export default function Home () {
                                 Desarrollador backend con Python, TypeScript y Laravel. Despliego y administro servidores, automatizo con DevOps y también entrego interfaces completas como fullstack.
                             </text>
                         </div>
-                        <WindowFrame title='Terminal' className='h-full min-h-72' />
+                        <WindowFrame title='Terminal' className='h-full min-h-72' >
+                            <textarea className="border-0 w-full h-full"/>
+                        </WindowFrame>
                     </section>
 
                     <section>
